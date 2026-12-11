@@ -25,18 +25,25 @@ public class Chassis {
 
     public static double breakingConstant = 5;
 
+    public static boolean inAuto = false;
+
+    public static boolean slowAuto = false;
+
+    public static boolean waitAndPrepare = false;
+    public static boolean stopRot = false;
 
 
-    public static PIDController Strafe = new PIDController(-0.004,0,-0.0005),
-            Forward = new PIDController(-0.004,0,-0.0005),
-            Heading = new PIDController(-0.5,0,-0.03);
 
-    public static PIDCoefficients NormalStrafe = new PIDCoefficients(-0.007, 0, -0.0075),
-            NormalForward = new PIDCoefficients(-0.007, 0, -0.0075),
-            NormalHeading = new PIDCoefficients(-0.007, 0, -0.0075),
-            SlowStrafe = new PIDCoefficients(-0.004, 0, -0.0045),
-            SlowForward = new PIDCoefficients(-0.004, 0, -0.0045),
-            SlowHeading = new PIDCoefficients(-0.004, 0, -0.0045);
+    public static PIDController Strafe = new PIDController(-0.003,0,-0.0004),
+            Forward = new PIDController(-0.003,0,-0.0004),
+            Heading = new PIDController(-0.4,0,-0.0175);
+
+    public static PIDCoefficients NormalStrafe = new PIDCoefficients(-0.003,0,-0.0004),
+            NormalForward = new PIDCoefficients(-0.003,0,-0.0004),
+            NormalHeading = new PIDCoefficients(-0.4,0,-0.0175),
+            SlowStrafe = new PIDCoefficients(-0.001,0,-0.00005),
+            BadForward = new PIDCoefficients(-0.011,0,-0.00025),
+            SlowHeading = new PIDCoefficients(-0.18, 0, -0.004);
 
     static{
         Strafe.setFreq(30);
@@ -59,16 +66,42 @@ public class Chassis {
 
     public static trajectoryStates usedTrajectory = trajectoryStates.FREEWILL;
 
+
+    public static void WaitAndPrepare(boolean ok){
+        waitAndPrepare = ok;
+    }
+    public static void StopRotation(boolean ok){
+        stopRot = ok;
+    }
+
+    public static void BadPID(){
+        Forward.pidCoefficients = BadForward;
+    }
+
+    public static void GoodPID(){
+        Forward.pidCoefficients = NormalForward;
+    }
+
     public static void SlowPids(){
+        slowAuto = true;
+/*
         Forward.pidCoefficients = SlowForward;
         Strafe.pidCoefficients = SlowStrafe;
         Heading.pidCoefficients = SlowHeading;
+
+
+ */
+
     }
 
     public static void NormalPids(){
+        slowAuto = false;
+/*
         Forward.pidCoefficients = NormalForward;
         Strafe.pidCoefficients = NormalStrafe;
         Heading.pidCoefficients = NormalHeading;
+*/
+
     }
 
     public static void setTargetPosition(SparkFunOTOS.Pose2D pos){
@@ -79,6 +112,11 @@ public class Chassis {
         Forward.setTargetPosition(0);
         Heading.setTargetPosition(0);
         target = pos;
+    }
+
+    public static void setTargetHeading(double h){
+
+        setTargetPosition(new SparkFunOTOS.Pose2D(target.x, target.y, h));
     }
 
     public static SparkFunOTOS.Pose2D getTargetPosition(){
@@ -96,6 +134,10 @@ public class Chassis {
         }
 
         return false;
+    }
+
+    public static boolean IsHeadingDone(double error_heading){
+        return Localizer.getAngleDifference(getTargetPosition().h, Localizer.getCurrentPosition().h) <= Math.toRadians(error_heading);
     }
 
     public static void orientatePodsToPos(SparkFunOTOS.Pose2D targetPose){
@@ -134,6 +176,8 @@ public class Chassis {
 
     public static void Update(){
         kinematics.updatePods();
+
+        if(!inAuto) return;
 
         double headingRespectCoef = 1;
         switch (usedTrajectory){
@@ -196,10 +240,10 @@ public class Chassis {
         //RobotInitializers.Dashtelemetry.addData("xError", error.x);
         //RobotInitializers.Dashtelemetry.addData("yError", error.y);
 
-        RobotInitializers.Dashtelemetry.addData("DiffH",getTargetPosition().h - Localizer.getCurrentPosition().h);
-        RobotInitializers.Dashtelemetry.addData("CurrH",Localizer.getCurrentPosition().h);
-        RobotInitializers.Dashtelemetry.addData("targetH",getTargetPosition().h);
-        RobotInitializers.Dashtelemetry.addData("hError", Math.toDegrees(error.h));
+        //RobotInitializers.Dashtelemetry.addData("DiffH",getTargetPosition().h - Localizer.getCurrentPosition().h);
+        //RobotInitializers.Dashtelemetry.addData("CurrH",Localizer.getCurrentPosition().h);
+        //RobotInitializers.Dashtelemetry.addData("targetH",getTargetPosition().h);
+        //RobotInitializers.Dashtelemetry.addData("hError", Math.toDegrees(error.h));
         double p = 1;
         /*if(RobotInitializers.VOLTAGE > 12.8){
             p *= 12.8 / RobotInitializers.VOLTAGE;
@@ -208,7 +252,7 @@ public class Chassis {
 
         //RobotInitializers.Dashtelemetry.addData("x power", yP * p);
         //RobotInitializers.Dashtelemetry.addData("y power", -xP * p);
-        RobotInitializers.Dashtelemetry.addData("h power", hP * p);
+        //RobotInitializers.Dashtelemetry.addData("h power", hP * p);
 
         double importanceOfX = 1;
         double importanceOfY = 1;
@@ -239,8 +283,17 @@ public class Chassis {
 
         //RobotInitializers.Dashtelemetry.addData("impotanceOfX",importanceOfX);
         //RobotInitializers.Dashtelemetry.addData("impotanceOfY",importanceOfY);
+        double mult = 1;
+        if(slowAuto) mult = 0.6;
 
-        kinematics.set(-xP * p * importanceOfX, -yP * p * importanceOfY, hP * p);
+        if(stopRot) hP = 0;
+
+        if(waitAndPrepare){
+            kinematics.setAngleOnly(-xP * p * importanceOfX * mult, -yP * p * importanceOfY * mult, hP * p * mult);
+            return;
+        }
+
+        kinematics.set(-xP * p * importanceOfX * mult, -yP * p * importanceOfY * mult, hP * p * mult);
 
 
 

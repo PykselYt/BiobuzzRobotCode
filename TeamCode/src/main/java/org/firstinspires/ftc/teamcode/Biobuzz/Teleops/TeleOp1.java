@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.Biobuzz.Teleops;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.Biobuzz.RobotComponents.Chassis;
 import org.firstinspires.ftc.teamcode.Biobuzz.RobotComponents.RobotInitializers;
 import org.firstinspires.ftc.teamcode.Biobuzz.RobotComponents.ShooterCalculator;
 
@@ -24,6 +25,7 @@ public class TeleOp1 extends LinearOpMode {
 
         waitForStart();
         RobotInitializers.enable();
+        Chassis.inAuto = false;
 
 
         while (opModeIsActive()){
@@ -31,7 +33,6 @@ public class TeleOp1 extends LinearOpMode {
             TeleopsStarter.gm1.copy(gamepad1);
             TeleopsStarter.gm2.copy(gamepad2);
             opmode.update();
-            RobotInitializers.Dashtelemetry.update();
 
         }
     }

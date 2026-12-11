@@ -35,7 +35,7 @@ public class Shooter {
     public void setPowerEquilibrated(double power){
         double p = 12.9 / RobotInitializers.VOLTAGE;
         double powercomp = power * p;
-        RobotInitializers.Dashtelemetry.addLine("equilibrated power" + power * p);
+        //RobotInitializers.Dashtelemetry.addLine("equilibrated power" + power * p);
         if(powercomp != lastPower){
             lastPower = powercomp;
             Launcher1.setPower(powercomp);
@@ -45,8 +45,8 @@ public class Shooter {
     }
 
 
-    public static double Fs = 0.11;
-    public static double Kv = 0.0002615;
+    public static double Fs = 0.094;
+    public static double Kv = 0.000267;
 
     private static final PIDCoefficients AGGR_PID =
             new PIDCoefficients(0.001, 0, 0);
@@ -58,8 +58,8 @@ public class Shooter {
     public void updateFlyWheelSpeed(){
 
 
-        //LauncherSpeedController.setPidCoefficients(
-        //        RPMError(200) ? SOFT_PID : AGGR_PID);
+        LauncherSpeedController.setPidCoefficients(
+                RPMError(200) ? SOFT_PID : AGGR_PID);
 
 
         if(LauncherSpeedController.getTargetPosition() < 500)
@@ -69,9 +69,9 @@ public class Shooter {
             return;
         }
         double rpm = FlyWheelEncoder.getRPM()*ratio;
-        RobotInitializers.Dashtelemetry.addData("rpm shooter",rpm);
-        RobotInitializers.Dashtelemetry.addData("AMP 1",Launcher1.getCurrent(CurrentUnit.AMPS));
-        RobotInitializers.Dashtelemetry.addData("AMP 2",Launcher2.getCurrent(CurrentUnit.AMPS));
+        //RobotInitializers.Dashtelemetry.addData("rpm shooter",rpm);
+        //RobotInitializers.Dashtelemetry.addData("AMP 1",Launcher1.getCurrent(CurrentUnit.AMPS));
+        //RobotInitializers.Dashtelemetry.addData("AMP 2",Launcher2.getCurrent(CurrentUnit.AMPS));
         double LaunchSpeed = LauncherSpeedController.calculatePower(rpm);
         LaunchSpeed += Kv * LauncherSpeedController.getTargetPosition() + Math.signum(LauncherSpeedController.getTargetPosition() - rpm) * Fs;
         setPowerEquilibrated(LaunchSpeed);
@@ -79,13 +79,15 @@ public class Shooter {
 
     }
 
+    public static double manualRPM = 0;
+
     public void UpdateTurretAndPitch(){
 
         ShooterCalculator.ShootData data = FormulaCalculator.CalculateFormula(RPMError());
 
-        SetTargetRPM(data.wheelRPM);
-        RobotInitializers.Dashtelemetry.addData("rpm calc", data.wheelRPM);
-        RobotInitializers.Dashtelemetry.addData("actualHood", FormulaCalculator.NeededServoPosForPitchGiven(data.hoodAngleDegrees));
+        SetTargetRPM(data.wheelRPM + manualRPM);
+        //RobotInitializers.Dashtelemetry.addData("rpm calc", data.wheelRPM);
+        //RobotInitializers.Dashtelemetry.addData("actualHood", FormulaCalculator.NeededServoPosForPitchGiven(data.hoodAngleDegrees));
         if(!Storage.putaBlock){
             Pitch.setAngle(FormulaCalculator.NeededServoPosForPitchGiven(data.hoodAngleDegrees));
             //Pitch.setAngle(150);
@@ -112,6 +114,8 @@ public class Shooter {
     }
 
     public double RPMError(){
+        //RobotInitializers.Dashtelemetry.addData("mafutposition", LauncherSpeedController.getTargetPosition());
+        //RobotInitializers.Dashtelemetry.addData("mafutrpm", FlyWheelEncoder.getRPM()*ratio);
         return LauncherSpeedController.getTargetPosition() - FlyWheelEncoder.getRPM()*ratio;
     }
 

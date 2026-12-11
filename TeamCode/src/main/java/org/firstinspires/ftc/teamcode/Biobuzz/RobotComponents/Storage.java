@@ -14,11 +14,11 @@ public class Storage {
 
     public static DigitalChannel bb1, bb2, bb3, bb4;
 
-    public static double upPos=40, downPos=265;
+    public static double upPos=110, downPos=330;
     private static boolean rampDown = false;
 
     public static boolean putaBlock = true;
-    public static double blockPos = 223;
+    public static double blockPos = 20;
     public static double transferSpeed = 0.9;
 
     public void takeIn(double power){

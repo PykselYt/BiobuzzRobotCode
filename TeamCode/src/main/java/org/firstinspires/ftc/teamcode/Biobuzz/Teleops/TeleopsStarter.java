@@ -8,6 +8,7 @@ import com.qualcomm.hardware.sparkfun.SparkFunOTOS;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.Biobuzz.RobotComponents.Chassis;
 import org.firstinspires.ftc.teamcode.Biobuzz.RobotComponents.Localizer;
 import org.firstinspires.ftc.teamcode.Biobuzz.RobotComponents.RobotInitializers;
@@ -25,9 +26,9 @@ public class TeleopsStarter {
     public static Gamepad gm1;
     public static Gamepad gm2;
 
-    public static boolean ActivateTelemetry = true;
-    public static double rotMult = 1, speedMult = 1;
-    public static boolean reverse = false;
+    public static boolean ActivateTelemetry = false;
+    public static double rotMult = 0.9, speedMult = 1;
+    public static double normalRot = 0.9, normalSpeed = 1;
     public static double AngleOffsetForDriving = 180;
     public MainHandler mainHandler;
     public static Storage storage;
@@ -69,13 +70,19 @@ public class TeleopsStarter {
 
         mainHandler = new MainHandler();
         team = color;
-        /*
-        TeleopsStarter.speedMult = TeleopsStarter.rotMult = 1;
+
+
+        TeleopsStarter.speedMult = normalSpeed;
+        TeleopsStarter.rotMult = normalRot;
         storage.lockPuta();
         TeleopsStarter.prepareShoot = false;
         Pitch.setAngle(Storage.blockPos);
-        shooter.setPowerEquilibrated(0.75);
-        */
+        Turret.updateTurret = true;
+        Chassis.kinematics.resetHoldHeading();
+        Chassis.StopRotation(false);
+        Chassis.WaitAndPrepare(false);
+        //shooter.setPowerEquilibrated(0.75);
+
 
     }
 
@@ -113,7 +120,7 @@ public class TeleopsStarter {
         mainHandler.update();
 
 
-        shooter.LauncherSpeedController.setTargetPosition(setRPM);
+        //shooter.LauncherSpeedController.setTargetPosition(setRPM);
 
 
         Localizer.Update();
@@ -125,7 +132,9 @@ public class TeleopsStarter {
 
 
 
-        RobotInitializers.Dashtelemetry.addData("pin freq", Localizer.pinPoint.getFrequency());
+        //RobotInitializers.Dashtelemetry.addData("pin freq", Localizer.pinPoint.getFrequency());
+        //RobotInitializers.Dashtelemetry.addData("I1", Storage.motorfata.getCurrent(CurrentUnit.AMPS));
+        //RobotInitializers.Dashtelemetry.addData("I2", Storage.motorspate.getCurrent(CurrentUnit.AMPS));
 
         prevgm1.copy(gm1);
         prevgm2.copy(gm2);

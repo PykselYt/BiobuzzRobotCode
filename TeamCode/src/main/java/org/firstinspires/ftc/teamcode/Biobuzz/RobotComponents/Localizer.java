@@ -17,20 +17,23 @@ import org.firstinspires.ftc.teamcode.Biobuzz.Wrapers.PinPoint;
 public class Localizer {
 
 
-    public static double X = -118.203, Y = -69.861, yawScalar = 0.99953
-            ;//de vazut
+    public static double X = -118.203, Y = -69.861, yawScalar = 0.99953;//de vazut
     public static PinPoint.EncoderDirection xPod = PinPoint.EncoderDirection.REVERSED, yPod = PinPoint.EncoderDirection.REVERSED;
     public static PinPoint pinPoint;
     private static SparkFunOTOS.Pose2D velocity = new SparkFunOTOS.Pose2D();
     public static SparkFunOTOS.Pose2D lastPose = new SparkFunOTOS.Pose2D();
 
     private static ElapsedTime time = new ElapsedTime();
+    public static double imuUpdate = 0;
 
 
 
     /*---angle functions---*/
     public static double normalizeTo0To2PI(double raw){
-        return (raw < 0) ? raw + 2*Math.PI : raw;
+
+        raw %= 2 * Math.PI;
+        if(raw < 0) raw += 2 * Math.PI;
+        return raw;
     }
     public static double normalizeRadians(double raw){
         while(raw > Math.PI) raw -= Math.PI * 2;
@@ -65,23 +68,13 @@ public class Localizer {
     }
     public static void Update(){
         pinPoint.update();
-        /*if((System.currentTimeMillis() - imuUpdate) >= 500) {
+        if((System.currentTimeMillis() - imuUpdate) >= 500) {
             //RobotLog.i("resetRotation");
             double h = RobotInitializers.imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
-            if(
-                    getAngleDifference(0, h) <= Math.toRadians(0.03) &&
-                            getAngleDifference(Math.PI, h) <= Math.toRadians(0.03) &&
-                            getAngleDifference(-Math.PI, h) <= Math.toRadians(0.03) &&
-                            getAngleDifference(Math.PI / 2, h) <= Math.toRadians(0.03) &&
-                            getAngleDifference(-Math.PI / 2, h) <= Math.toRadians(0.03)
-            ){
-                while (h < 0) h += 2 * Math.PI;
-                while (h > 2 * Math.PI) h -= Math.PI * 2;
+            if(Math.abs(h - getCurrentPosition().h) < 0.05) pinPoint.setPosition(new Pose2D(DistanceUnit.MM, getCurrentPosition().x, getCurrentPosition().y, AngleUnit.RADIANS, h));
+            imuUpdate = System.currentTimeMillis();
 
-                pinPoint.setPosition(new Pose2D(DistanceUnit.MM, getCurrentPosition().x, getCurrentPosition().y, AngleUnit.RADIANS, h));
-                imuUpdate = System.currentTimeMillis();
-            }
-        }*/
+        }
 
 
 
@@ -105,6 +98,7 @@ public class Localizer {
     public static void Reset(){
         pinPoint.recalibrateIMU();
         pinPoint.resetPosAndIMU();
+        RobotInitializers.imu.resetYaw();
     }
     public static SparkFunOTOS.Pose2D getCurrentPosition(){
         double h = pinPoint.getHeading();
@@ -144,6 +138,12 @@ public class Localizer {
         double x = velocity.x;
         double y = velocity.y;
         return new VectorDescriptor(Math.sqrt(x*x + y*y),Math.atan2(y,x));
+    }
+
+    public static SparkFunOTOS.Pose2D GetFuturePose(double sec){
+        SparkFunOTOS.Pose2D velocity = getVelocity();
+        SparkFunOTOS.Pose2D pose = getCurrentPosition();
+        return new SparkFunOTOS.Pose2D(pose.x + sec * velocity.x, pose.y + sec * velocity.y, pose.h + sec * velocity.h);
     }
 
 

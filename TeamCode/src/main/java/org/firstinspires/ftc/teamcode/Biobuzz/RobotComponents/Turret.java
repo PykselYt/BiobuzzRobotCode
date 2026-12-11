@@ -6,21 +6,23 @@ import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
+import com.sun.tools.javac.Main;
 
 import org.firstinspires.ftc.teamcode.Biobuzz.MathHelpers.ExtendedMaths;
+import org.firstinspires.ftc.teamcode.Biobuzz.TeleopLogic.MainHandler;
 
 @Config
 public class Turret {
 
 
 
-    public static double AngleOffsetFrom0 = 93;
+    public static double AngleOffsetFrom0 = 97;
     public static double BreathRoomPos = 0.03;
-    public static double OppositionPos = 0;
+    public static double OppositionPos = 0.007;
 
     public static double ManualOffset = 0;
 
-    public static double RotationalVelocityTurretCompensator = -0.1;
+    public static double RotationalVelocityTurretCompensator = 0;
 //    public static SparkFunOTOS.Pose2D goalPosition = new SparkFunOTOS.Pose2D(1437,3200,0);
 
     public static SparkFunOTOS.Pose2D goalPosition = new SparkFunOTOS.Pose2D(1200,-500,0);
@@ -79,14 +81,24 @@ public class Turret {
 
     }
 
+    public static boolean updateTurret = true;
+
     public void updateTurret(SparkFunOTOS.Pose2D robotPose){
 
+        if(MainHandler.PinpointDown){
+            setAngle(AngleOffsetFrom0);
+            return;
+        }
 
+        if(!updateTurret) return;
 
         /*if(time.seconds() < 1.0/Hz)
             return;
         time.reset();
         */
+        if(ShooterCalculator.shootWhileMoving) robotPose = Localizer.GetFuturePose(ShooterCalculator.sec/2);
+        double robotHeading = robotPose.h;
+
         robotPose = TurretFieldRelativePosition(robotPose);
         if(robotPose.x > ShooterCalculator.halfFieldDist && ShooterCalculator.usedPos1){
             ShooterCalculator.usedPos1 = false;
@@ -102,7 +114,9 @@ public class Turret {
         //RobotInitializers.Dashtelemetry.addData("OffsetFromMoving", ShooterCalculator.OffsetTurretAngle);
 
         //RobotInitializers.Dashtelemetry.addData("turretpos", TurretRawPosition.getVoltage() / TurretRawPosition.getMaxVoltage() * MaxAngle);
-        double robotHeading = Localizer.getCurrentPosition().h;
+
+
+
 
         double dx = goalPosition.x - robotPose.x;
         double dy = goalPosition.y - robotPose.y;
@@ -111,7 +125,7 @@ public class Turret {
 
 
 
-        double targetGlobalHeading = ExtendedMaths.fastAtan2(dy, dx);
+        double targetGlobalHeading = Math.atan2(dy, dx);
 
         /*double xAdd = radius * Math.cos(targetGlobalHeading);
         double yAdd = radius * Math.sin(targetGlobalHeading);
@@ -119,7 +133,7 @@ public class Turret {
         targetGlobalHeading = Math.atan2(dy + yAdd, dx + xAdd);*/
 
         //RobotInitializers.Dashtelemetry.addData("targetGlobalHeading",targetGlobalHeading);
-        double ShouldHaveTurretHeading = Localizer.normalizeTo0To2PI(targetGlobalHeading - robotHeading + ManualOffset + Math.toRadians(AngleOffsetFrom0) /*+ (distanceToGoal < 2600?ShooterCalculator.TurretOffsetStatic:0)*/ + RotationalVelocityTurretCompensator * (Localizer.getVelocity().h));
+        double ShouldHaveTurretHeading = Localizer.normalizeTo0To2PI(targetGlobalHeading - robotHeading + ManualOffset + Math.toRadians(AngleOffsetFrom0) /*+ (distanceToGoal < 2600?ShooterCalculator.TurretOffsetStatic:0) + RotationalVelocityTurretCompensator * (Localizer.getVelocity().h)*/);
 
 
         //RobotInitializers.Dashtelemetry.addData("OffsetFromMoving", ShooterCalculator.OffsetTurretAngle);
@@ -138,7 +152,6 @@ public class Turret {
 
     }
 
-    private static double pp1 = 0, pp2 = 0;
 
     public void setAngle(double angle){
         //RobotInitializers.Dashtelemetry.addData("angle",angle);
@@ -152,15 +165,11 @@ public class Turret {
         double p1 = Math.max(BreathRoomPos, Math.min(1 - BreathRoomPos, (anglenorm) + OppositionPos));
         double p2 = Math.max(BreathRoomPos, Math.min(1 - BreathRoomPos, (anglenorm) - OppositionPos));
 
-        if(p1 != pp1 || p2 != pp2){
-            pp1 = p1;
-            pp2 = p2;
+        //RobotInitializers.Dashtelemetry.addData("p1-pos", p1);
+        //RobotInitializers.Dashtelemetry.addData("p2-pos", p2);
 
-            mk21.setPosition(p1);
-            mk22.setPosition(p2);
-        }
-
-
+        mk21.setPosition(p1);
+        mk22.setPosition(p2);
     }
 
     public void setAngleToInit(double val){

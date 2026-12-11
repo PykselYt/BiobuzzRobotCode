@@ -28,6 +28,8 @@ public class MotorFixedPower extends LinearOpMode {
 
             RobotInitializers.Dashtelemetry.addData("AMP1", shooter.Launcher1.getCurrent(CurrentUnit.AMPS));
             RobotInitializers.Dashtelemetry.addData("AMP2", shooter.Launcher2.getCurrent(CurrentUnit.AMPS));
+            double rpm = shooter.FlyWheelEncoder.getRPM()*shooter.ratio;
+            RobotInitializers.Dashtelemetry.addData("rpm shooter",rpm);
 
 
             RobotInitializers.clearCache();

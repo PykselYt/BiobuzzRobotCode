@@ -14,6 +14,7 @@ import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.firstinspires.ftc.teamcode.Biobuzz.RobotComponents.Chassis;
 import org.firstinspires.ftc.teamcode.Biobuzz.RobotComponents.Localizer;
 import org.firstinspires.ftc.teamcode.Biobuzz.RobotComponents.RobotInitializers;
 import org.firstinspires.ftc.teamcode.Biobuzz.Teleops.TeleopsStarter;
@@ -36,8 +37,8 @@ public class SwerveKinematics {
 
     private static ElapsedTime time = new ElapsedTime();
     private static double targetHeading = 0;
-    public static double holdDelay = 0.3;
-    public static double holdP = 0.3;
+    public static double holdDelay = 0.5;
+    public static double holdP = 0.5;
 
     public SwerveKinematics() {
 
@@ -48,6 +49,8 @@ public class SwerveKinematics {
         WHEEL_OVER_R = WHEEL_BASE/R;
 
     }
+
+
 
 
     public void setAngleOnly(double x, double y, double r){
@@ -163,9 +166,9 @@ public class SwerveKinematics {
 
         heading += Math.toRadians(TeleopsStarter.AngleOffsetForDriving);
 
-        RobotInitializers.Dashtelemetry.addData("heading", heading);
-        RobotInitializers.Dashtelemetry.addData("targetHeading", targetHeading);
-        RobotInitializers.Dashtelemetry.addData("holdR", r);
+        //RobotInitializers.Dashtelemetry.addData("heading", heading);
+        //RobotInitializers.Dashtelemetry.addData("targetHeading", targetHeading);
+        //RobotInitializers.Dashtelemetry.addData("holdR", r);
 
         //heading += TeleopsStarter.AngleOffsetForDriving;
 

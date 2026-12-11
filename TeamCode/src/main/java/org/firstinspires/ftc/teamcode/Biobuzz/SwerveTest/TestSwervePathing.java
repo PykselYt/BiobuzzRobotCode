@@ -74,7 +74,7 @@ public class TestSwervePathing extends LinearOpMode {
             Localizer.Reset();
         }
 
-
+        Chassis.inAuto = true;
 
         while(opModeIsActive())
         {
@@ -88,6 +88,7 @@ public class TestSwervePathing extends LinearOpMode {
                 currenttasks.AddAnotherScheduler(tasks);
 
             Localizer.Update();
+
             Chassis.Update();
             Chassis.kinematics.updatePods();
             RobotInitializers.clearCache();

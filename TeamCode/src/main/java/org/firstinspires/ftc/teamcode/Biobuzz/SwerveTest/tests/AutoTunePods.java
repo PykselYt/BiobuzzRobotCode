@@ -252,7 +252,7 @@ public class AutoTunePods extends LinearOpMode {
     }
 
     private void tickNoAbort() {
-        Localizer.Update();
+        //Localizer.Update();
         if (EXTRA_LOOP_MS > 0) sleep((long) EXTRA_LOOP_MS);
         RobotInitializers.clearCache();
 

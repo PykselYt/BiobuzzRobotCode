@@ -112,8 +112,8 @@ public class RobotInitializers {
         imu = hm.get(IMU.class, "imu");
 
         imu.initialize(new IMU.Parameters(new RevHubOrientationOnRobot(
-                RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD
+                RevHubOrientationOnRobot.LogoFacingDirection.BACKWARD,
+                RevHubOrientationOnRobot.UsbFacingDirection.LEFT
         )));
 //        Orientation o = new Orientation(
 //                AxesReference.EXTRINSIC,
@@ -169,38 +169,38 @@ public class RobotInitializers {
                 new AnalogInput(ControlHubAnalog,0),true);
 
         SwerveKinematics.backRightModule.SetEncoderOffset(35);
-        SwerveKinematics.backRightModule.bigCoef = new PIDCoefficients(-0.012191, -0.0004893, 0);
-        SwerveKinematics.backRightModule.smallCoef = new PIDCoefficients(-0.049650, -0.0005559, 0);
-        SwerveKinematics.backRightModule.controller.setPDFCoefficients(-0.012191, -0.0004893, 0);
+        SwerveKinematics.backRightModule.bigCoef = new PIDCoefficients(-0.013413, -0.0005740, 0);
+        SwerveKinematics.backRightModule.smallCoef = new PIDCoefficients(-0.038158, -0.0004003, 0);
+        SwerveKinematics.backRightModule.controller.setPDFCoefficients(-0.013413, -0.0005740, 0);
 
 
         SwerveKinematics.frontRightModule = new SwervePod(new CrServoPlus(ServoHub2,5, Servo.Direction.FORWARD),
                 new CRServoImplEx(ServoHub1,0, ServoConfigurationType.getStandardServoType()),
                 new AnalogInput(ControlHubAnalog,1),true);
 
-        SwerveKinematics.frontRightModule.SetEncoderOffset(-172);
-        SwerveKinematics.frontRightModule.bigCoef = new PIDCoefficients(-0.015457, -0.0004329, 0);
-        SwerveKinematics.frontRightModule.smallCoef = new PIDCoefficients(-0.031216, -0.0001447, 0);
-        SwerveKinematics.frontRightModule.controller.setPDFCoefficients(-0.015457, -0.0004329, 0);
+        SwerveKinematics.frontRightModule.SetEncoderOffset(170);
+        SwerveKinematics.frontRightModule.bigCoef = new PIDCoefficients(-0.018831, -0.0004878, 0);
+        SwerveKinematics.frontRightModule.smallCoef = new PIDCoefficients(-0.034033, -0.000944, 0);
+        SwerveKinematics.frontRightModule.controller.setPDFCoefficients(-0.018831, -0.0004878, 0);
 
         SwerveKinematics.backLeftModule = new SwervePod(new CrServoPlus(ServoHub2,3, Servo.Direction.FORWARD),
                 new CRServoImplEx(ServoHub2,0, ServoConfigurationType.getStandardServoType()),
                 new AnalogInput(ControlHubAnalog,3),true);
 
         SwerveKinematics.backLeftModule.SetEncoderOffset(-100);
-        SwerveKinematics.backLeftModule.bigCoef = new PIDCoefficients(-0.018017,-0.0007337,0);
-        SwerveKinematics.backLeftModule.smallCoef = new PIDCoefficients(-0.025105,-0.0007741,0);
-        SwerveKinematics.backLeftModule.controller.setPDFCoefficients(-0.018017,-0.0007337,0);
+        SwerveKinematics.backLeftModule.bigCoef = new PIDCoefficients(-0.006217,-0.0001255,0);
+        SwerveKinematics.backLeftModule.smallCoef = new PIDCoefficients(-0.008495,-0.0001595,0);
+        SwerveKinematics.backLeftModule.controller.setPDFCoefficients(-0.006217,-0.0001255,0);
 
 
         SwerveKinematics.frontLeftModule = new SwervePod(new CrServoPlus(ServoHub2,2, Servo.Direction.FORWARD),
                 new CRServoImplEx(ServoHub2,1, ServoConfigurationType.getStandardServoType()),
                 new AnalogInput(ControlHubAnalog,2),true);
 
-        SwerveKinematics.frontLeftModule.SetEncoderOffset(40);
-        SwerveKinematics.frontLeftModule.bigCoef = new PIDCoefficients(-0.010499, -0.0004717, 0);
-        SwerveKinematics.frontLeftModule.smallCoef = new PIDCoefficients(-0.028317, -0.0004998, 0);
-        SwerveKinematics.frontLeftModule.controller.setPDFCoefficients(-0.010499, -0.0004717, 0);
+        SwerveKinematics.frontLeftModule.SetEncoderOffset(-55);
+        SwerveKinematics.frontLeftModule.bigCoef = new PIDCoefficients(-0.024880, -0.0006513, 0);
+        SwerveKinematics.frontLeftModule.smallCoef = new PIDCoefficients(-0.033551, -0.0005457, 0);
+        SwerveKinematics.frontLeftModule.controller.setPDFCoefficients(-0.024880, -0.0006513, 0);
     }
 
 
