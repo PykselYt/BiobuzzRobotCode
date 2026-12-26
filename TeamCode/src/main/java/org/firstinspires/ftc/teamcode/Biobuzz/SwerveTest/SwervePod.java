@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Biobuzz.SwerveTest;
 
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServoImplEx;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDCoefficients;
 import com.qualcomm.robotcore.hardware.PwmControl;
@@ -16,7 +17,7 @@ import org.firstinspires.ftc.teamcode.Biobuzz.Wrapers.CrServoPlus;
 
 public class SwervePod {
 
-    public CrServoPlus motor;
+    public DcMotor motor;
     public CRServoImplEx servo;
     public AnalogInput encoder;
 
@@ -38,7 +39,7 @@ public class SwervePod {
     private double Offset = 0;
     private final boolean reverseServo;
 
-    public SwervePod(CrServoPlus motorInstance, CRServoImplEx CRServoInstance, AnalogInput analogInstance, boolean reverseServo) {
+    public SwervePod(DcMotor motorInstance, CRServoImplEx CRServoInstance, AnalogInput analogInstance, boolean reverseServo) {
         this.servo = CRServoInstance;
         this.encoder = analogInstance;
         this.motor = motorInstance;
@@ -46,6 +47,7 @@ public class SwervePod {
 
 
         this.servo.setPwmRange(new PwmControl.PwmRange(1050, 1950));
+        this.motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         controller = new EfficientPDFController(bigCoef.p, bigCoef.i, bigCoef.d);
         controller.setTarget(0);
     }

@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.Biobuzz.RobotComponents.ShooterCalculator;
 @TeleOp(name = ".one")
 public class TeleOp1 extends LinearOpMode {
 
+    public boolean detected = false;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -33,7 +34,16 @@ public class TeleOp1 extends LinearOpMode {
             TeleopsStarter.gm1.copy(gamepad1);
             TeleopsStarter.gm2.copy(gamepad2);
             opmode.update();
+            if(TeleopsStarter.storage.check4()){
+                if(!detected) {Vibrate(); detected = true;}
+            }else{
+                detected = false;
+            }
 
         }
+    }
+
+    public void Vibrate(){
+        gamepad1.rumble(1);
     }
 }

@@ -50,7 +50,9 @@ public class MainHandler {
                     TeleopsStarter.rotMult = normalRot;
                     storage.takeIn(storage.transferSpeed);
                 }else{
-                    storage.takeIn();
+                    if(storage.check4()){
+                        storage.takeFull();
+                    }else storage.takeIn();
                 }
 
             }
@@ -66,6 +68,8 @@ public class MainHandler {
 
             }
         }
+
+        if(storage.check4() && !TeleopsStarter.prepareShoot && gm1.right_bumper) storage.takeFull();
 
     }
 
@@ -98,7 +102,7 @@ public class MainHandler {
                 storage.lockPuta();
                 TeleopsStarter.prepareShoot = false;
                 shooter.Pitch.setAngle(Storage.blockPos);
-                shooter.setPowerEquilibrated(0.6);
+                shooter.setPowerEquilibrated(0.61);
             }else{
                 storage.unlockPuta();
                 TeleopsStarter.prepareShoot = true;

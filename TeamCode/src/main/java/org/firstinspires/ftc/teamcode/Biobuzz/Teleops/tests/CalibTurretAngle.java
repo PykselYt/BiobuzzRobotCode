@@ -16,7 +16,7 @@ public class CalibTurretAngle extends LinearOpMode {
 
 
     public static double offset = 0;
-    public static SparkFunOTOS.Pose2D goalPosition = new SparkFunOTOS.Pose2D(0, 100, 0);
+    public static SparkFunOTOS.Pose2D goalPosition = new SparkFunOTOS.Pose2D(0, -100, 0);
 
     @Override
     public void runOpMode() throws InterruptedException{

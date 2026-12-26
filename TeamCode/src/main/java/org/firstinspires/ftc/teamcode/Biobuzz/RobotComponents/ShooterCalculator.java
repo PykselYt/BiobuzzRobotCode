@@ -13,13 +13,13 @@ public class ShooterCalculator {
 
     public static double FlywheelDiameter = 0.076;
 
-    public static double PosMaxPitch = 163, LowestPitch = 65.659;
-    public static double PosMinPitch = 96.3, HighestPitch = 79.4;
-    public static double pitchOffset = 96.3;
+    public static double PosMaxPitch = 80, LowestPitch = 62.3;
+    public static double PosMinPitch = 157, HighestPitch = 81.6;
+    public static double pitchOffset = 0;
 
     public static double TurretOffsetStatic = 0;
 
-    public static SparkFunOTOS.Pose2D goalPosition1 = new SparkFunOTOS.Pose2D(1200,-520,0), goalPosition2 = new SparkFunOTOS.Pose2D(2050,-520,0);
+    public static SparkFunOTOS.Pose2D goalPosition1 = new SparkFunOTOS.Pose2D(1200,-550,0), goalPosition2 = new SparkFunOTOS.Pose2D(2050,-550,0);
     public static double pos1Mod = 0, pos2Mod = 0;
     public static double halfFieldDist = 1600;
     public static boolean usedPos1 = true;
@@ -28,11 +28,10 @@ public class ShooterCalculator {
         pitch = Math.max(LowestPitch, Math.min(HighestPitch, pitch));
         //RobotInitializers.Dashtelemetry.addData("PitchIn", pitch);
 
-        double angle = 0.0008724202 * pitch * pitch * pitch * pitch
-                - 0.2466545 * pitch * pitch * pitch
-                + 25.82175 * pitch * pitch
-                - 1179.99294 * pitch
-                + 19761.1581;
+        double angle = 0.0110671 * pitch * pitch * pitch
+                - 2.36762 * pitch * pitch
+                + 171.73018 * pitch
+                - 4103.56736;
         angle += pitchOffset;
 
         double lo = Math.min(PosMinPitch, PosMaxPitch);
@@ -40,7 +39,7 @@ public class ShooterCalculator {
         angle = Math.max(lo, Math.min(angle, hi));
 
         // inversare: lo <-> hi
-        angle = lo + hi - angle;
+        //angle = lo + hi - angle;
 
         //RobotInitializers.Dashtelemetry.addData("PitchOut", angle);
         return angle;
@@ -80,12 +79,12 @@ public class ShooterCalculator {
 
     private static final double g = 9.81;
     public static boolean shouldCompensateHood = true;
-    public static double compensationConst = 0.006;
+    public static double compensationConst = 0.0065;
 
 
     public static double h = 1.27; //0.243
-    public static double alfa = 30;
-    public static double e = 0.673;
+    public static double alfa = 50;
+    public static double e = 0.77;
 
     public static double lastValidRPM = 0;
     public static double MaxFlywheelRPM = 3000;

@@ -7,6 +7,7 @@ import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.AnalogInputController;
 import com.qualcomm.robotcore.hardware.CRServoImplEx;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorControllerEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.DigitalChannelController;
@@ -164,40 +165,41 @@ public class RobotInitializers {
 
     public static void InitializeChassis(){
 
-        SwerveKinematics.backRightModule = new SwervePod(new CrServoPlus(ServoHub2,4 , Servo.Direction.REVERSE),
-                new CRServoImplEx(ServoHub1,1, ServoConfigurationType.getStandardServoType()),
-                new AnalogInput(ControlHubAnalog,0),true);
+        SwerveKinematics.backRightModule = new SwervePod(new CachedMotor(ControlHubMotors, 3, DcMotor.Direction.FORWARD) {
+        },
+                new CRServoImplEx(ServoHub2, 4, ServoConfigurationType.getStandardServoType()),
+                new AnalogInput(ControlHubAnalog, 1), true);
 
-        SwerveKinematics.backRightModule.SetEncoderOffset(35);
+        SwerveKinematics.backRightModule.SetEncoderOffset(77);
         SwerveKinematics.backRightModule.bigCoef = new PIDCoefficients(-0.013413, -0.0005740, 0);
         SwerveKinematics.backRightModule.smallCoef = new PIDCoefficients(-0.038158, -0.0004003, 0);
         SwerveKinematics.backRightModule.controller.setPDFCoefficients(-0.013413, -0.0005740, 0);
 
 
-        SwerveKinematics.frontRightModule = new SwervePod(new CrServoPlus(ServoHub2,5, Servo.Direction.FORWARD),
-                new CRServoImplEx(ServoHub1,0, ServoConfigurationType.getStandardServoType()),
-                new AnalogInput(ControlHubAnalog,1),true);
+        SwerveKinematics.frontRightModule = new SwervePod(new CachedMotor(ControlHubMotors,2, DcMotor.Direction.REVERSE),
+                new CRServoImplEx(ServoHub2,3, ServoConfigurationType.getStandardServoType()),
+                new AnalogInput(ControlHubAnalog,0),true);
 
-        SwerveKinematics.frontRightModule.SetEncoderOffset(170);
+        SwerveKinematics.frontRightModule.SetEncoderOffset(35);
         SwerveKinematics.frontRightModule.bigCoef = new PIDCoefficients(-0.018831, -0.0004878, 0);
         SwerveKinematics.frontRightModule.smallCoef = new PIDCoefficients(-0.034033, -0.000944, 0);
         SwerveKinematics.frontRightModule.controller.setPDFCoefficients(-0.018831, -0.0004878, 0);
 
-        SwerveKinematics.backLeftModule = new SwervePod(new CrServoPlus(ServoHub2,3, Servo.Direction.FORWARD),
-                new CRServoImplEx(ServoHub2,0, ServoConfigurationType.getStandardServoType()),
+        SwerveKinematics.backLeftModule = new SwervePod(new CachedMotor(ControlHubMotors,1, DcMotor.Direction.FORWARD),
+                new CRServoImplEx(ServoHub1,0, ServoConfigurationType.getStandardServoType()),
                 new AnalogInput(ControlHubAnalog,3),true);
 
-        SwerveKinematics.backLeftModule.SetEncoderOffset(-100);
+        SwerveKinematics.backLeftModule.SetEncoderOffset(-50);
         SwerveKinematics.backLeftModule.bigCoef = new PIDCoefficients(-0.006217,-0.0001255,0);
         SwerveKinematics.backLeftModule.smallCoef = new PIDCoefficients(-0.008495,-0.0001595,0);
         SwerveKinematics.backLeftModule.controller.setPDFCoefficients(-0.006217,-0.0001255,0);
 
 
-        SwerveKinematics.frontLeftModule = new SwervePod(new CrServoPlus(ServoHub2,2, Servo.Direction.FORWARD),
-                new CRServoImplEx(ServoHub2,1, ServoConfigurationType.getStandardServoType()),
+        SwerveKinematics.frontLeftModule = new SwervePod(new CachedMotor(ControlHubMotors,0, DcMotor.Direction.FORWARD),
+                new CRServoImplEx(ServoHub1,1, ServoConfigurationType.getStandardServoType()),
                 new AnalogInput(ControlHubAnalog,2),true);
 
-        SwerveKinematics.frontLeftModule.SetEncoderOffset(-55);
+        SwerveKinematics.frontLeftModule.SetEncoderOffset(-10);
         SwerveKinematics.frontLeftModule.bigCoef = new PIDCoefficients(-0.024880, -0.0006513, 0);
         SwerveKinematics.frontLeftModule.smallCoef = new PIDCoefficients(-0.033551, -0.0005457, 0);
         SwerveKinematics.frontLeftModule.controller.setPDFCoefficients(-0.024880, -0.0006513, 0);
@@ -205,33 +207,33 @@ public class RobotInitializers {
 
 
     public static void InitializeStorage(){
-        Storage.motorfata = new CachedMotor(ControlHubMotors, 0, DcMotorSimple.Direction.FORWARD);
-        Storage.motorspate = new CachedMotor(ControlHubMotors, 1, DcMotorSimple.Direction.FORWARD);
-        Storage.ramp = new ServoPlus(ServoHub1, 4);
-        Storage.ramp.setAngle(Storage.upPos);
+        Storage.motorfata = new CrServoPlus(ServoHub1, 5, Servo.Direction.FORWARD);
+        Storage.motorspate = new CrServoPlus(ServoHub1, 4, Servo.Direction.REVERSE);
+        Storage.ramp = new ServoPlus(ServoHub2, 2);
+        Storage.ramp.setPosition(Storage.upPos);
 
 
-        /*
-        Storage.bb1 = new DigitalChannelImpl(ControlHubDigital, 1);
-        Storage.bb2 = new DigitalChannelImpl(ControlHubDigital, 5);
-        Storage.bb3 = new DigitalChannelImpl(ControlHubDigital, 3);
-        Storage.bb4 = new DigitalChannelImpl(ControlHubDigital, 7);
-        */
+
+        Storage.bb1 = new DigitalChannelImpl(ControlHubDigital, 5);
+        Storage.bb2 = new DigitalChannelImpl(ControlHubDigital, 1);
+        Storage.bb3 = new DigitalChannelImpl(ControlHubDigital, 7);
+        Storage.bb4 = new DigitalChannelImpl(ControlHubDigital, 3);
+
         }
 
 
     public static void InitializeTurret(){
-        Turret.mk21 = new ServoImplEx(ServoHub1, 2,ServoConfigurationType.getStandardServoType());
-        Turret.mk22 = new ServoImplEx(ServoHub1, 5,ServoConfigurationType.getStandardServoType());
+        Turret.mk21 = new ServoImplEx(ServoHub2, 1,ServoConfigurationType.getStandardServoType());
+        Turret.mk22 = new ServoImplEx(ServoHub2, 5,ServoConfigurationType.getStandardServoType());
     }
 
     public static void InitializeShooter(){
-        Shooter.Launcher1 = new CachedMotor(ControlHubMotors, 3, DcMotorSimple.Direction.FORWARD);
-        Shooter.Launcher2 = new CachedMotor(ControlHubMotors, 2, DcMotorSimple.Direction.REVERSE);
-        Shooter.FlyWheelEncoder = new CachedMotor(ControlHubMotors, 2, DcMotorSimple.Direction.REVERSE);
+        Shooter.Launcher1 = new CrServoPlus(ServoHub1, 2, Servo.Direction.REVERSE);
+        Shooter.Launcher2 = new CrServoPlus(ServoHub1, 3, Servo.Direction.FORWARD);
+        Shooter.FlyWheelEncoder = new CachedMotor(ControlHubMotors, 0, DcMotorSimple.Direction.FORWARD);
         Shooter.FlyWheelEncoder.ActivateEncoder(28);
 
-        Shooter.Pitch = new ServoPlus(ServoHub1, 3, Servo.Direction.FORWARD);
+        Shooter.Pitch = new ServoPlus(ServoHub2, 0, Servo.Direction.FORWARD);
     }
 
     //Intake CHM0 --

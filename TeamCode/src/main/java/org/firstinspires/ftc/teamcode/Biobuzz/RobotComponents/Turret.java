@@ -16,7 +16,7 @@ public class Turret {
 
 
 
-    public static double AngleOffsetFrom0 = 97;
+    public static double AngleOffsetFrom0 = -82;
     public static double BreathRoomPos = 0.03;
     public static double OppositionPos = 0.007;
 

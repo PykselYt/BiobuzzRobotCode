@@ -6,21 +6,22 @@ import com.qualcomm.robotcore.hardware.PIDCoefficients;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.Biobuzz.MathHelpers.PIDController;
 import org.firstinspires.ftc.teamcode.Biobuzz.Wrapers.CachedMotor;
+import org.firstinspires.ftc.teamcode.Biobuzz.Wrapers.CrServoPlus;
 import org.firstinspires.ftc.teamcode.Biobuzz.Wrapers.ServoPlus;
 
 @Config
 public class Shooter {
 
 
-    public static CachedMotor Launcher1,Launcher2;
+    public static CrServoPlus Launcher1,Launcher2;
 
     public static CachedMotor FlyWheelEncoder;
 
-    public static double ratio = 20.0/31.0;
+    public static double ratio = 20.0/32.0;
 
     public static ServoPlus Pitch;
 
-    public PIDController LauncherSpeedController = new PIDController(0.0006,0,0);
+    public PIDController LauncherSpeedController = new PIDController(0.0002,0,0);
 
     public ShooterCalculator FormulaCalculator;
 
@@ -45,21 +46,21 @@ public class Shooter {
     }
 
 
-    public static double Fs = 0.094;
-    public static double Kv = 0.000267;
+    public static double Fs = 0.1;
+    public static double Kv = 0.000335;
 
     private static final PIDCoefficients AGGR_PID =
-            new PIDCoefficients(0.001, 0, 0);
+            new PIDCoefficients(0.00025, 0, 0);
 
     private static final PIDCoefficients SOFT_PID =
-            new PIDCoefficients(0.0003, 0, 0);
+            new PIDCoefficients(0.0002, 0, 0);
 
 
     public void updateFlyWheelSpeed(){
 
 
-        LauncherSpeedController.setPidCoefficients(
-                RPMError(200) ? SOFT_PID : AGGR_PID);
+        //LauncherSpeedController.setPidCoefficients(
+        //        RPMError(200) ? SOFT_PID : AGGR_PID);
 
 
         if(LauncherSpeedController.getTargetPosition() < 500)
@@ -69,7 +70,7 @@ public class Shooter {
             return;
         }
         double rpm = FlyWheelEncoder.getRPM()*ratio;
-        //RobotInitializers.Dashtelemetry.addData("rpm shooter",rpm);
+        RobotInitializers.Dashtelemetry.addData("rpm shooter",rpm);
         //RobotInitializers.Dashtelemetry.addData("AMP 1",Launcher1.getCurrent(CurrentUnit.AMPS));
         //RobotInitializers.Dashtelemetry.addData("AMP 2",Launcher2.getCurrent(CurrentUnit.AMPS));
         double LaunchSpeed = LauncherSpeedController.calculatePower(rpm);

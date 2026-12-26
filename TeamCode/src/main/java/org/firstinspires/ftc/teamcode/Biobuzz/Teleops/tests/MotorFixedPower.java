@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.robot.Robot;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.firstinspires.ftc.teamcode.Biobuzz.MathHelpers.ExtendedMaths;
 import org.firstinspires.ftc.teamcode.Biobuzz.RobotComponents.RobotInitializers;
 import org.firstinspires.ftc.teamcode.Biobuzz.RobotComponents.Shooter;
 
@@ -16,7 +17,10 @@ public class MotorFixedPower extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {
-        RobotInitializers.InitializeFull(hardwareMap);
+        //RobotInitializers.InitializeFull(hardwareMap);
+        RobotInitializers.InitializeHubs(hardwareMap, true);
+        RobotInitializers.InitializeShooter();
+        ExtendedMaths.InitializeMathematics();
 
         Shooter shooter = new Shooter();
 
@@ -26,8 +30,8 @@ public class MotorFixedPower extends LinearOpMode {
 
             shooter.setPowerEquilibrated(power);
 
-            RobotInitializers.Dashtelemetry.addData("AMP1", shooter.Launcher1.getCurrent(CurrentUnit.AMPS));
-            RobotInitializers.Dashtelemetry.addData("AMP2", shooter.Launcher2.getCurrent(CurrentUnit.AMPS));
+            //RobotInitializers.Dashtelemetry.addData("AMP1", shooter.Launcher1.getCurrent(CurrentUnit.AMPS));
+            //RobotInitializers.Dashtelemetry.addData("AMP2", shooter.Launcher2.getCurrent(CurrentUnit.AMPS));
             double rpm = shooter.FlyWheelEncoder.getRPM()*shooter.ratio;
             RobotInitializers.Dashtelemetry.addData("rpm shooter",rpm);
 

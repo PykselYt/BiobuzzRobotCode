@@ -24,7 +24,7 @@ public class SwerveKinematics {
     public static SwervePod frontLeftModule, backLeftModule, backRightModule, frontRightModule;
     /*public SwerveModule[] modules;*/
 
-    public static double TRACK_WIDTH = 260.222, WHEEL_BASE = 260.424;
+    public static double TRACK_WIDTH = 1, WHEEL_BASE = 1;
     public static double TRACK_OVER_R, WHEEL_OVER_R;
     private final double R;
 
@@ -38,7 +38,7 @@ public class SwerveKinematics {
     private static ElapsedTime time = new ElapsedTime();
     private static double targetHeading = 0;
     public static double holdDelay = 0.5;
-    public static double holdP = 0.5;
+    public static double holdP = -0.5;
 
     public SwerveKinematics() {
 

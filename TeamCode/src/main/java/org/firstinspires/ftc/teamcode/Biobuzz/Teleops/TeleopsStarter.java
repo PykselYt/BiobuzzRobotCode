@@ -26,7 +26,7 @@ public class TeleopsStarter {
     public static Gamepad gm1;
     public static Gamepad gm2;
 
-    public static boolean ActivateTelemetry = false;
+    public static boolean ActivateTelemetry = true;
     public static double rotMult = 0.9, speedMult = 1;
     public static double normalRot = 0.9, normalSpeed = 1;
     public static double AngleOffsetForDriving = 180;
@@ -112,7 +112,7 @@ public class TeleopsStarter {
 
         RobotInitializers.clearCache(ActivateTelemetry);
 
-        Chassis.drive(DrivingFieldCentric, -gm1.left_stick_x * speedMult, -gm1.left_stick_y * speedMult, (gm1.left_trigger - gm1.right_trigger) * rotMult);
+        Chassis.drive(DrivingFieldCentric, gm1.left_stick_x * speedMult, gm1.left_stick_y * speedMult, -(gm1.left_trigger - gm1.right_trigger) * rotMult);
 
         Chassis.Update();
 
@@ -129,7 +129,6 @@ public class TeleopsStarter {
             shooter.UpdateTurretAndPitch();
             shooter.updateFlyWheelSpeed();
         }
-
 
 
         //RobotInitializers.Dashtelemetry.addData("pin freq", Localizer.pinPoint.getFrequency());
